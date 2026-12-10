@@ -192,7 +192,7 @@ SERVICE & PRICING - ALL EXPANDED (UPDATED WITH ADD-ONS)
                         <span class="pricing-item-cat">Extra Timing Quick ADD</span>
                     </div>
                 </div>
-                <div class="pricing-item-price">₹1,999</div>
+                <div class="pricing-item-price">₹2,499</div>
             </div>
 
             <!-- Extended Package -->
@@ -214,7 +214,7 @@ SERVICE & PRICING - ALL EXPANDED (UPDATED WITH ADD-ONS)
                         <span class="pricing-item-cat">Add Extra Vedio Quick Add</span>
                     </div>
                 </div>
-                <div class="pricing-item-price">₹5,499</div>
+                <div class="pricing-item-price">₹6,499</div>
             </div>
 
             <!-- Wedding Package -->
