@@ -18,8 +18,7 @@
 <body>
     <div class="page-loader" id="pageLoader" aria-live="polite" aria-label="Loading page">
         <div class="page-loader-card">
-            <img src="images/homelogo.png" width="180" height="60" alt="Moments by MQlus" class="page-loader-logo">
-            <span class="page-loader-text">Getting your moments ready...</span>
+            <img src="images/logo2.png" width="124" height="42" alt="Moments" class="page-loader-logo">
         </div>
     </div>
     <!-- ============================================================
