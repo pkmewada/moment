@@ -267,8 +267,8 @@ PRICING TOGGLE - PROJECT BASED / QUICK ADD
 
                 if (isOnScreen) {
                     if (!card.video.getAttribute('src')) {
+                        card.video.preload = 'auto';
                         card.video.src = card.video.dataset.src;
-                        card.video.load();
                     }
                     if (card.video.paused) card.video.play().catch(function () {});
                 } else {
