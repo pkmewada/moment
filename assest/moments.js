@@ -214,6 +214,7 @@ PRICING TOGGLE - PROJECT BASED / QUICK ADD
         var dragStartRot = 0;
         var animationId = null;
         var lastVideoIndex = -1;
+        var lastVideoSyncRotation = null;
         var sliderVisible = !('IntersectionObserver' in window);
         var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         for (var i = 0; i < NUM; i++) {
@@ -227,14 +228,14 @@ PRICING TOGGLE - PROJECT BASED / QUICK ADD
             video.muted = true;
             video.loop = true;
             video.playsInline = true;
-            video.preload = 'metadata';
+            video.preload = 'none';
             video.setAttribute('aria-hidden', 'true');
             video.setAttribute('playsinline', '');
             video.setAttribute('webkit-playsinline', '');
-            video.src = videos[i % videos.length];
+            video.dataset.src = videos[i % videos.length];
 
             video.addEventListener('error', function () {
-                console.error('Unable to load showcase video:', video.currentSrc || video.src);
+                console.error('Unable to load showcase video:', this.currentSrc || this.src);
             });
 
             card.appendChild(video);
@@ -252,14 +253,23 @@ PRICING TOGGLE - PROJECT BASED / QUICK ADD
             });
         }
 
-        function syncVideos(activeIndex) {
+        function syncVideos() {
             if (document.hidden || !sliderVisible) {
                 pauseVideos();
                 return;
             }
 
             cards.forEach(function (card, index) {
-                if (index === activeIndex) {
+                var angle = (card.baseAngle - rotation) % 360;
+                if (angle > 180) angle -= 360;
+                if (angle < -180) angle += 360;
+                var isOnScreen = Math.abs(angle) < THRESHOLD;
+
+                if (isOnScreen) {
+                    if (!card.video.getAttribute('src')) {
+                        card.video.src = card.video.dataset.src;
+                        card.video.load();
+                    }
                     if (card.video.paused) card.video.play().catch(function () {});
                 } else {
                     card.video.pause();
@@ -288,9 +298,10 @@ PRICING TOGGLE - PROJECT BASED / QUICK ADD
                 }
             });
 
-            if (nearestIndex !== lastVideoIndex) {
+            if (nearestIndex !== lastVideoIndex || lastVideoSyncRotation === null || Math.abs(rotation - lastVideoSyncRotation) >= 2) {
                 lastVideoIndex = nearestIndex;
-                syncVideos(nearestIndex);
+                lastVideoSyncRotation = rotation;
+                syncVideos();
             }
 
             if (!isDragging && !reducedMotion) {
@@ -307,6 +318,7 @@ PRICING TOGGLE - PROJECT BASED / QUICK ADD
                 sliderVisible = entries[0].isIntersecting;
                 if (sliderVisible) {
                     lastVideoIndex = -1;
+                    lastVideoSyncRotation = null;
                     update();
                 } else {
                     pauseVideos();
