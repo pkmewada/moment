@@ -3876,7 +3876,7 @@ TESTIMONIALS - 3 COLUMN WITH VERTICAL SCROLL
     width: 124px;
     height: auto;
     object-fit: contain;
-    animation: page-loader-flash 1.15s ease-in-out infinite;
+    animation: page-loader-flash 0.5s ease-in-out 1;
 }
 
 @keyframes page-loader-flash {

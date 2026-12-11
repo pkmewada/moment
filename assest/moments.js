@@ -15,11 +15,8 @@
         if (document.readyState === 'complete') {
             hidePageLoader();
         } else {
-            loaderRevealTimer = window.setTimeout(function () {
-                pageLoader.classList.add('is-visible');
-            }, 250);
-            loaderSafetyTimer = window.setTimeout(hidePageLoader, 10000);
-            window.addEventListener('load', hidePageLoader, { once: true });
+            pageLoader.classList.add('is-visible');
+            loaderSafetyTimer = window.setTimeout(hidePageLoader, 500);
         }
     }
 
